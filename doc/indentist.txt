@@ -1,0 +1,150 @@
+*indentist.txt*  Indent guides drawn with | in the code.
+
+Author:  Alexiisgrd
+License: MIT (see the LICENSE file)
+Requires: Vim 8.0 or later, with the +conceal feature
+
+==============================================================================
+CONTENTS                                                  *indentist-contents*
+
+  1. Introduction ............................ |indentist-intro|
+  2. Commands ................................ |indentist-commands|
+  3. Options ................................. |indentist-options|
+  4. Other plugins ........................... |indentist-functions|
+  5. Colors .................................. |indentist-colors|
+  6. Limits .................................. |indentist-limits|
+
+==============================================================================
+1. INTRODUCTION                                              *indentist-intro*
+
+A line of "|" shows each level of indent, so you see which lines are in the
+same block: >
+
+    function M.brew(beans, water)
+    | if beans > 0 then
+    | | for i = 1, beans do
+    | | | local cup = grind(i)
+    | | end
+    | end
+    | return water
+    end
+<
+The text is not changed: the guides are spaces of the indent that Vim shows
+as "|". They are where a level starts, every 'shiftwidth' columns (or
+'tabstop' when 'shiftwidth' is 0), so they follow the width of each file. With
+vim-dent-o-matic, which finds the width a file uses, they follow it too.
+
+The guides show in the files you edit, not in help, text, Markdown and Git
+messages (|g:indentist_exclude|), nor in the windows of plugins (a
+'buftype' other than "" and "acwrite").
+
+To draw them, the plugin sets 'conceallevel' to 1 in the windows that show
+guides, when it is 0, and gives it back when they go.
+
+With vim-tuner, the options are in ":Tuner vim-indentist". vim-tuner is not
+needed.
+
+==============================================================================
+2. COMMANDS                                               *indentist-commands*
+
+                                                                  *:Indentist*
+:Indentist              Show or hide the guides of the current buffer.
+:Indentist on           Show them, even in a file type of
+                        |g:indentist_exclude|.
+:Indentist off          Hide them.
+
+To change all the buffers, see |g:indentist_enabled|. No key is mapped; this
+one is there to be mapped: >
+
+    nmap <Leader>i <Plug>(indentist)
+<
+    <Plug>(indentist)            |:Indentist|
+
+==============================================================================
+3. OPTIONS                                                 *indentist-options*
+
+With vim-tuner, these options are in ":Tuner vim-indentist" and a change
+applies at once. After a ":let" by hand, call |indentist#refresh()|.
+
+                                                         *g:indentist_enabled*
+g:indentist_enabled     1: show the guides. 0: only in the buffers where
+                        ":Indentist on" was used. Default: 1
+
+                                                            *g:indentist_char*
+g:indentist_char        The character of the guides: one ASCII character.
+                        Default: '|'
+
+                                                           *g:indentist_first*
+g:indentist_first       1: a guide in the first column too, on each indented
+                        line. 0: from the second level only. Default: 1
+
+                                                          *g:indentist_levels*
+g:indentist_levels      The most levels with a guide. Default: 20
+
+                                                          *g:indentist_cursor*
+g:indentist_cursor      The modes where the line of the cursor keeps its
+                        guides: "n" normal, "i" insert, "c" command line, "v"
+                        visual, as in 'concealcursor'. In the other modes, the
+                        spaces show there. Default: 'inc'
+
+                                                         *g:indentist_exclude*
+g:indentist_exclude     The file types without guides. Default: >
+                            ['help', 'man', 'qf', 'text', 'netrw',
+                            \ 'treemendous', 'gitcommit', 'diff', 'markdown']
+<
+==============================================================================
+4. OTHER PLUGINS                                         *indentist-functions*
+
+                                                          *indentist#width()*
+indentist#width([{buf}])
+                        The width of a level in buffer {buf} (default: the
+                        current one): 'shiftwidth', or 'tabstop' when it is 0.
+
+                                                          *indentist#shown()*
+indentist#shown([{win}])
+                        1 when window {win} (a number or an id; default: the
+                        current one) shows guides.
+
+                                                        *indentist#refresh()*
+indentist#refresh()     Read the options again and draw the guides of all the
+                        windows.
+
+                                                         *indentist-dentomatic*
+The width comes from 'shiftwidth' and 'tabstop': a plugin that sets them with
+":set" or ":setlocal" is followed at once. A plugin that sets them another way
+(":noautocmd", or before |VimEnter|) can then send this event, as
+vim-dent-o-matic does: >
+
+    doautocmd <nomodeline> User DentOMaticChanged
+<
+==============================================================================
+5. COLORS                                                   *indentist-colors*
+
+The guides have no colors of their own: Vim draws the character that replaces
+a space with the Conceal group (|hl-Conceal|), and no other. A color scheme
+decides; with vim-coolor, it is the color of comments. To change it: >
+
+    highlight Conceal ctermfg=240 ctermbg=NONE guifg=#585858 guibg=NONE
+<
+The plugin does not change this group.
+
+==============================================================================
+6. LIMITS                                                   *indentist-limits*
+
+- Empty lines have no guides: there is nothing to replace on them. A line of
+  spaces only has its guides.
+- Only the indent made of spaces has guides. For tabs, Vim draws them itself:
+  >
+    set list listchars=tab:\|\
+<
+  ('listchars' is for all the windows: add the other items you use.)
+- A file type whose syntax hides text with 'conceallevel' (JSON and Markdown
+  of Vim, LaTeX...) has no guides while 'conceallevel' is 0: setting it would
+  hide that text. With 'conceallevel' set by you, the guides show, from Vim 9
+  on: Vim 8 would show the "|" in place of the hidden text.
+- In the windows with guides, 'conceallevel' is 1 and 'concealcursor' is
+  |g:indentist_cursor|.
+- Vim needs the +conceal feature (":echo has('conceal')"); without it, the
+  plugin does nothing.
+
+ vim:tw=78:ts=8:ft=help:norl:
