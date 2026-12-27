@@ -23,8 +23,8 @@ end
   l'indentation que Vim montre comme des `|`.
 - **La largeur de chaque fichier** : un guide toutes les `shiftwidth`
   colonnes, donc 2 dans un fichier Puppet et 4 dans un fichier Python. Avec
-  vim-dent-o-matic (bientôt), qui trouve la largeur qu'utilise un fichier,
-  les guides la suivent aussi.
+  [vim-dent-o-matic](https://github.com/Alexiisgrd/vim-dent-o-matic), qui
+  trouve la largeur qu'utilise un fichier, les guides la suivent aussi.
 - **Seulement là où ça aide** : les fichiers que vous éditez, pas l'aide, le
   texte, le Markdown ni les fenêtres des autres plugins.
 - **Respecte les fichiers qui cachent du texte** : les syntaxes JSON ou

@@ -21,8 +21,9 @@ end
 - **The text is not changed**: the guides are spaces of the indent that Vim
   shows as `|`.
 - **The width of each file**: a guide every `shiftwidth` columns, so 2 in a
-  Puppet file and 4 in a Python file. With vim-dent-o-matic (coming soon),
-  which finds the width a file uses, the guides follow it too.
+  Puppet file and 4 in a Python file. With
+  [vim-dent-o-matic](https://github.com/Alexiisgrd/vim-dent-o-matic), which
+  finds the width a file uses, the guides follow it too.
 - **Only where it helps**: the files you edit, not help, text, Markdown or the
   windows of other plugins.
 - **Leaves the files that hide text alone**: JSON or Markdown syntaxes that
